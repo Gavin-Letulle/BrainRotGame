@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 130880476}
   - component: {fileID: 130880475}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Grid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -269,7 +269,7 @@ GameObject:
   - component: {fileID: 1144530631}
   - component: {fileID: 1144530630}
   - component: {fileID: 1144530629}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TilemapCollisions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298,7 +298,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144530627}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -378,8 +378,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -276918923
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 1.9000001, y: 1.9000001, z: 0}
@@ -481,6 +481,115 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1001 &1969191014
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: speed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: upOffset.x
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: downOffset.x
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: leftOffset.x
+      value: -0.21
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: leftOffset.y
+      value: -0.41
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: rightOffset.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: rightOffset.y
+      value: -0.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 655020994577364101, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 655020994577364101, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1091242934974906903, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1091242934974906903, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1856705333
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.9326295
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.99177
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313280828464102813, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355539170690778219, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355539170690778219, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1856705333
+      objectReference: {fileID: 0}
+    - target: {fileID: 6367910234012112213, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 098899f77426144a6b35b2228c19274c, type: 3}
 --- !u!1 &2094249117
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,7 +601,7 @@ GameObject:
   - component: {fileID: 2094249118}
   - component: {fileID: 2094249120}
   - component: {fileID: 2094249119}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -508,7 +617,7 @@ Transform:
   m_GameObject: {fileID: 2094249117}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.8, y: -0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -555,8 +664,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -276918923
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 1.9000001, y: 1.9000001, z: 0}
@@ -1314,3 +1423,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 434182080}
   - {fileID: 130880476}
+  - {fileID: 1969191014}
