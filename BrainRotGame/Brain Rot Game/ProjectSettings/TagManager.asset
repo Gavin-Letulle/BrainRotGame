@@ -50,5 +50,8 @@ TagManager:
   - name: Characters
     uniqueID: 1856705333
     locked: 0
+  - name: CharacterVanity
+    uniqueID: 502393713
+    locked: 0
   m_RenderingLayers:
   - Default
