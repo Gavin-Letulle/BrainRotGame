@@ -481,6 +481,35 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1641781776 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 655020994577364101, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+  m_PrefabInstance: {fileID: 1969191014}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1641781779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4959352735241118912, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+  m_PrefabInstance: {fileID: 1969191014}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641781776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 887c98279688847578e6d0e06dd96ad8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1641781783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641781776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed1bd8af7d1754897aa5eab69e51f40d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1641781779}
 --- !u!1001 &1969191014
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -581,6 +610,18 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 1856705333
       objectReference: {fileID: 0}
+    - target: {fileID: 6094263141037612254, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1641781779}
+    - target: {fileID: 6094263141037612254, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: flashlightOnSprite
+      value: 
+      objectReference: {fileID: 1635347915084536484, guid: d6668167dd50b4228948e9ee336f0542, type: 3}
+    - target: {fileID: 6094263141037612254, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      propertyPath: flashlightOffSprite
+      value: 
+      objectReference: {fileID: -2308099476797365363, guid: 857ceb86a662f46f7876905b30454c84, type: 3}
     - target: {fileID: 6367910234012112213, guid: 098899f77426144a6b35b2228c19274c, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -588,7 +629,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 655020994577364101, guid: 098899f77426144a6b35b2228c19274c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1641781783}
   m_SourcePrefab: {fileID: 100100000, guid: 098899f77426144a6b35b2228c19274c, type: 3}
 --- !u!1 &2094249117
 GameObject:
