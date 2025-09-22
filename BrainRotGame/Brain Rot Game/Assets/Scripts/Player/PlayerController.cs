@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class PlayerController : MonoBehaviour
 {
@@ -26,6 +27,8 @@ public class PlayerController : MonoBehaviour
     
     private SpriteRenderer flashlightRenderer;
     private SpriteRenderer playerRenderer;
+    public bool flashlightOn = false;
+    public event Action<bool> OnFlashlightToggle;
 
 
     void Start()
@@ -97,6 +100,12 @@ public class PlayerController : MonoBehaviour
             flashlight.localRotation = Quaternion.Euler(0, 0, 180f);
             flashlight.localPosition = rightOffset;
             flashlightRenderer.sortingOrder = playerRenderer.sortingOrder + 1;
+        }
+
+        if (Input.GetKeyDown(Flashlight))
+        {
+            flashlightOn = !flashlightOn;
+            OnFlashlightToggle?.Invoke(flashlightOn);
         }
     }
 
