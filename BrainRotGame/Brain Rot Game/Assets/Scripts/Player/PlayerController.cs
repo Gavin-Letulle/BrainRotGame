@@ -5,6 +5,8 @@ public class PlayerController : MonoBehaviour
 {
     public ParticleSystem dust;
 
+    // comment for commite
+
     [Header("Controls")]
     [SerializeField] private KeyCode Left;
     [SerializeField] private KeyCode Right;
@@ -54,29 +56,25 @@ public class PlayerController : MonoBehaviour
             isMoving = true;
         }
 
-        if (isMoving)
+        if(isMoving)
             CreateDust();
         else StopDust();
 
         if (movement.y > 0.1f)
         {
             facingDirection = "Up";
-
         }
         else if (movement.y < -0.1f)
         {
             facingDirection = "Down";
-
         }
         else if (movement.x > 0.1f)
         {
             facingDirection = "Right";
-
         }
         else if (movement.x < -0.1f)
         {
             facingDirection = "Left";
-
         }
 
         OnMove?.Invoke(movement, facingDirection);
@@ -100,13 +98,13 @@ public class PlayerController : MonoBehaviour
 
     void CreateDust()
     {
-        if (!dust.isPaused)
+        if (!dust.isPlaying)
             dust.Play();
     }
 
-    void StopDust()
+void StopDust()
     {
-        if (dust.isPaused)
-            dust.Pause();
+        if (dust.isPlaying)
+            dust.Stop();
     }
 }
