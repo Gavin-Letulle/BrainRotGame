@@ -5,6 +5,8 @@ public class PlayerController : MonoBehaviour
 {
     public ParticleSystem dust;
 
+    // comment for commite
+
     [Header("Controls")]
     [SerializeField] private KeyCode Left;
     [SerializeField] private KeyCode Right;
