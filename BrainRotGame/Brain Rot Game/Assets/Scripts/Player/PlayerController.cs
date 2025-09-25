@@ -3,6 +3,8 @@ using System;
 
 public class PlayerController : MonoBehaviour
 {
+    public ParticleSystem dust;
+
     [Header("Controls")]
     [SerializeField] private KeyCode Left;
     [SerializeField] private KeyCode Right;
@@ -28,24 +30,33 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         movement = Vector2.zero;
+        bool isMoving = false;
 
         if (Input.GetKey(Left))
         {
             movement.x = -1;
+            isMoving = true;
         }
         else if (Input.GetKey(Right))
         {
             movement.x = 1;
+            isMoving = true;
         }
 
         if (Input.GetKey(Up))
         {
             movement.y = 1;
+            isMoving = true;
         }
         else if (Input.GetKey(Down))
         {
             movement.y = -1;
+            isMoving = true;
         }
+
+        if(isMoving)
+            CreateDust();
+        else StopDust();
 
         if (movement.y > 0.1f)
         {
@@ -81,5 +92,17 @@ public class PlayerController : MonoBehaviour
     public string GetFacingDirection()
     {
         return facingDirection;
+    }
+
+    void CreateDust()
+    {
+        if (!dust.isPlaying)
+            dust.Play();
+    }
+
+void StopDust()
+    {
+        if (dust.isPlaying)
+            dust.Stop();
     }
 }
