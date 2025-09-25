@@ -5,6 +5,7 @@ public class DoorInteraction : MonoBehaviour
 {
     public GameObject interactUI; 
     private bool isPlayerNearby = false;
+    public Animator doorAnimator;
 
     void Start()
     {
@@ -15,7 +16,8 @@ public class DoorInteraction : MonoBehaviour
     void Update()
     {
         if (isPlayerNearby && Input.GetKeyDown(KeyCode.E))
-        { 
+        {
+            doorAnimator.SetBool("IsOpen", true);
             Debug.Log("Door opened!");
         }
     }
