@@ -50,5 +50,20 @@ TagManager:
   - name: Characters
     uniqueID: 1856705333
     locked: 0
+  - name: New Layer 4
+    uniqueID: 1699732503
+    locked: 0
+  - name: New Layer 5
+    uniqueID: 2561347667
+    locked: 0
+  - name: New Layer 6
+    uniqueID: 1726139325
+    locked: 0
+  - name: New Layer 7
+    uniqueID: 4223643159
+    locked: 0
+  - name: New Layer 8
+    uniqueID: 3966511771
+    locked: 0
   m_RenderingLayers:
   - Default
