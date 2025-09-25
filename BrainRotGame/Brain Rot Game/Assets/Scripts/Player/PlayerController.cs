@@ -54,7 +54,11 @@ public class PlayerController : MonoBehaviour
             isMoving = true;
         }
 
+<<<<<<< HEAD
         if (isMoving)
+=======
+        if(isMoving)
+>>>>>>> DanielV2
             CreateDust();
         else StopDust();
 
@@ -100,6 +104,7 @@ public class PlayerController : MonoBehaviour
 
     void CreateDust()
     {
+<<<<<<< HEAD
         if (!dust.isPaused)
             dust.Play();
     }
@@ -108,5 +113,15 @@ public class PlayerController : MonoBehaviour
     {
         if (dust.isPaused)
             dust.Pause();
+=======
+        if (!dust.isPlaying)
+            dust.Play();
+    }
+
+void StopDust()
+    {
+        if (dust.isPlaying)
+            dust.Stop();
+>>>>>>> DanielV2
     }
 }

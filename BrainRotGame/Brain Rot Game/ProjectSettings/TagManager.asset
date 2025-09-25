@@ -50,6 +50,7 @@ TagManager:
   - name: Characters
     uniqueID: 1856705333
     locked: 0
+<<<<<<< HEAD
   - name: New Layer 4
     uniqueID: 1699732503
     locked: 0
@@ -64,6 +65,10 @@ TagManager:
     locked: 0
   - name: New Layer 8
     uniqueID: 3966511771
+=======
+  - name: CharacterVanity
+    uniqueID: 502393713
+>>>>>>> DanielV2
     locked: 0
   m_RenderingLayers:
   - Default

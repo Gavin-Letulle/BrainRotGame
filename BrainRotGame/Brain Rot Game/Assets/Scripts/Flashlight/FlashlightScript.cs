@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class FlashlightScript : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class FlashlightScript : MonoBehaviour
     public Vector3 downOffset = new Vector3(0.45f, -0.75f, 0);
     public Vector3 leftOffset = new Vector3(-0.21f, -0.41f, 0);
     public Vector3 rightOffset = new Vector3(0.7f, -0.39f, 0);
+
+    public Light2D flashlightLight;
 
     void Start()
     {
@@ -32,7 +35,12 @@ public class FlashlightScript : MonoBehaviour
             flashlightRenderer.sprite = flashlightOffSprite;
         }
 
+        if (flashlightLight != null){
+            flashlightLight.enabled = player.flashlightOn;
+        }
+
         string facing = player.GetFacingDirection();
+        //test
 
         if (facing == "Up")
         {
