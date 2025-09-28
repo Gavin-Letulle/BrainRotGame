@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: be35e7695692e4d038cb548e81e055bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4918738189595901155
+    second: locks_n_keys_sheet_sm_0
+  - first:
+      213: 107115591770825416
+    second: locks_n_keys_sheet_sm_1
+  - first:
+      213: 4095160834887591530
+    second: locks_n_keys_sheet_sm_2
+  - first:
+      213: -1215425698552556315
+    second: locks_n_keys_sheet_sm_3
+  - first:
+      213: -3276174298138263442
+    second: locks_n_keys_sheet_sm_4
+  - first:
+      213: -8819537822793350309
+    second: locks_n_keys_sheet_sm_5
+  - first:
+      213: 640339411193684476
+    second: locks_n_keys_sheet_sm_6
+  - first:
+      213: 667712706169375636
+    second: locks_n_keys_sheet_sm_7
+  - first:
+      213: 1095721523318576846
+    second: locks_n_keys_sheet_sm_8
+  - first:
+      213: -1142669492486370088
+    second: locks_n_keys_sheet_sm_9
+  - first:
+      213: -7961792478166684501
+    second: locks_n_keys_sheet_sm_10
+  - first:
+      213: 5359722556422895083
+    second: locks_n_keys_sheet_sm_11
+  - first:
+      213: -5828994177190813321
+    second: locks_n_keys_sheet_sm_12
+  - first:
+      213: 6574861222222502079
+    second: locks_n_keys_sheet_sm_13
+  - first:
+      213: -4742782979719981039
+    second: locks_n_keys_sheet_sm_14
+  - first:
+      213: 4720937133738033192
+    second: locks_n_keys_sheet_sm_15
+  - first:
+      213: -8424035743283518720
+    second: locks_n_keys_sheet_sm_16
+  - first:
+      213: 3873640041271293992
+    second: locks_n_keys_sheet_sm_17
+  - first:
+      213: 9047519404632136575
+    second: locks_n_keys_sheet_sm_18
+  - first:
+      213: 8796248455666089224
+    second: locks_n_keys_sheet_sm_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 143
+        width: 86
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ecf206a25ed24440800000000000000
+      internalID: 4918738189595901155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 141
+        width: 53
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2e76d201d8c7100800000000000000
+      internalID: 107115591770825416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 138
+        width: 110
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66219d051fe4d830800000000000000
+      internalID: 4095160834887591530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_3
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 141
+        width: 72
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4d4ea44c0f12fe0800000000000000
+      internalID: -1215425698552556315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_4
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 132
+        width: 56
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60443175d0b882d0800000000000000
+      internalID: -3276174298138263442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_5
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 171
+        width: 117
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53c74df315ba9580800000000000000
+      internalID: -8819537822793350309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_6
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 137
+        width: 39
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1e1e34d41f2e800800000000000000
+      internalID: 640339411193684476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_7
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 155
+        width: 116
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b8d372b21344900800000000000000
+      internalID: 667712706169375636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_8
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 136
+        width: 78
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6572a8be8c43f00800000000000000
+      internalID: 1095721523318576846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_9
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 130
+        width: 87
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc8ca4962c6420f0800000000000000
+      internalID: -1142669492486370088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_10
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 7
+        width: 70
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac6f7bace7028190800000000000000
+      internalID: -7961792478166684501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_11
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 10
+        width: 76
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be53c3e944f816a40800000000000000
+      internalID: 5359722556422895083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_12
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 0
+        width: 119
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771a8bedda04b1fa0800000000000000
+      internalID: -5828994177190813321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_13
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 6
+        width: 90
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8101e42799e3b50800000000000000
+      internalID: 6574861222222502079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_14
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 2
+        width: 87
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118950f12004e2eb0800000000000000
+      internalID: -4742782979719981039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_15
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 2
+        width: 77
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820086f7f43248140800000000000000
+      internalID: 4720937133738033192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_16
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1
+        width: 76
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003646abf10d71b80800000000000000
+      internalID: -8424035743283518720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_17
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 0
+        width: 83
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82874b7181fe1c530800000000000000
+      internalID: 3873640041271293992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_18
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 7
+        width: 113
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b5d8376fe3f8d70800000000000000
+      internalID: 9047519404632136575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: locks_n_keys_sheet_sm_19
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 2
+        width: 57
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d3e0cad5d821a70800000000000000
+      internalID: 8796248455666089224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      locks_n_keys_sheet_sm_0: 4918738189595901155
+      locks_n_keys_sheet_sm_1: 107115591770825416
+      locks_n_keys_sheet_sm_10: -7961792478166684501
+      locks_n_keys_sheet_sm_11: 5359722556422895083
+      locks_n_keys_sheet_sm_12: -5828994177190813321
+      locks_n_keys_sheet_sm_13: 6574861222222502079
+      locks_n_keys_sheet_sm_14: -4742782979719981039
+      locks_n_keys_sheet_sm_15: 4720937133738033192
+      locks_n_keys_sheet_sm_16: -8424035743283518720
+      locks_n_keys_sheet_sm_17: 3873640041271293992
+      locks_n_keys_sheet_sm_18: 9047519404632136575
+      locks_n_keys_sheet_sm_19: 8796248455666089224
+      locks_n_keys_sheet_sm_2: 4095160834887591530
+      locks_n_keys_sheet_sm_3: -1215425698552556315
+      locks_n_keys_sheet_sm_4: -3276174298138263442
+      locks_n_keys_sheet_sm_5: -8819537822793350309
+      locks_n_keys_sheet_sm_6: 640339411193684476
+      locks_n_keys_sheet_sm_7: 667712706169375636
+      locks_n_keys_sheet_sm_8: 1095721523318576846
+      locks_n_keys_sheet_sm_9: -1142669492486370088
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

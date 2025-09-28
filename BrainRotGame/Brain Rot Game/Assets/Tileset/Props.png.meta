@@ -553,12 +553,12 @@ TextureImporter:
       name: Props_8
       rect:
         serializedVersion: 2
-        x: 161
-        y: 249
-        width: 64
-        height: 68
+        x: 208
+        y: 272
+        width: 16
+        height: 44
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -817,12 +817,12 @@ TextureImporter:
       name: Props_20
       rect:
         serializedVersion: 2
-        x: 129
-        y: 232
-        width: 32
-        height: 41
+        x: 130
+        y: 235
+        width: 14
+        height: 37
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -927,12 +927,12 @@ TextureImporter:
       name: Props_25
       rect:
         serializedVersion: 2
-        x: 143
-        y: 199
-        width: 177
-        height: 68
+        x: 144
+        y: 233
+        width: 16
+        height: 39
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2318,7 +2318,7 @@ TextureImporter:
         width: 16
         height: 27
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2340,7 +2340,7 @@ TextureImporter:
         width: 16
         height: 27
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2349,6 +2349,72 @@ TextureImporter:
       bones: []
       spriteID: e240ba81331e741208015587d1f27426
       internalID: -1577535952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Props_90
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 250
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a874dae3765b2434f8ddb6d4aad07041
+      internalID: -1146536452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Props_91
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 208
+        width: 96
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68dcd61e262149dab8b6b41c1cc0b51
+      internalID: -132504297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Props_92
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 200
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c121750353c840289a9791b2a596498
+      internalID: -1192417831
       vertices: []
       indices: 
       edges: []
@@ -2457,6 +2523,9 @@ TextureImporter:
       Props_88: -875151452
       Props_89: -1577535952
       Props_9: 5595747086137543514
+      Props_90: -1146536452
+      Props_91: -132504297
+      Props_92: -1192417831
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

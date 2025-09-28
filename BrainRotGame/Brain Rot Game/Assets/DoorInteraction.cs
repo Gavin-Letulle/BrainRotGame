@@ -6,25 +6,76 @@ public class DoorInteraction : MonoBehaviour
     public GameObject interactUI; 
     private bool isPlayerNearby = false;
     public Animator doorAnimator;
+    [Header("Audio")]
+    public AudioClip openSound;
+    public AudioClip lockedSound;
+    public string requiredKeyID = "door1";
+
+    private bool isOpen = false;
+    private SpriteRenderer spriteRenderer;
+    private Collider2D doorCollider;
 
     void Start()
     {
         if (interactUI != null)
             interactUI.SetActive(false);
+
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        doorCollider = GetComponent<Collider2D>();
+    }
+
+    public void TryOpenDoor()
+    {
+        if (isOpen) return;
+        
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            PlayerInventory inventory = player.GetComponent<PlayerInventory>();
+            
+            if (inventory != null && inventory.HasKey(requiredKeyID))
+            {
+                OpenDoor();
+            }
+            else
+            {
+                DoorLocked();
+            }
+        }
+    }
+
+    void DoorLocked()
+    {
+        
+        Debug.Log("Door is locked! You need the key: " + requiredKeyID);
+    }
+
+    void OpenDoor()
+    {
+        isOpen = true;
+        doorAnimator.SetBool("IsOpen", true);
+        
+        // Disable collider so player can pass through
+        if (doorCollider != null)
+        {
+            doorCollider.enabled = false;
+        }
+        
+        
+        Debug.Log("Door opened successfully!");
     }
 
     void Update()
     {
         if (isPlayerNearby && Input.GetKeyDown(KeyCode.E))
         {
-            doorAnimator.SetBool("IsOpen", true);
-            Debug.Log("Door opened!");
+            TryOpenDoor();
         }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("player entered!");
+        PlayerInventory inventory = other.GetComponent<PlayerInventory>();
         if (other.CompareTag("Player"))
         {
             isPlayerNearby = true;
