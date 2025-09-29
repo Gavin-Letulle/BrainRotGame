@@ -88,6 +88,10 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (movement != Vector2.zero)
+        {
+            movement = movement.normalized;
+        }
         rb.MovePosition(rb.position + movement * speed * Time.fixedDeltaTime);
     }
 
@@ -102,7 +106,7 @@ public class PlayerController : MonoBehaviour
             dust.Play();
     }
 
-void StopDust()
+    void StopDust()
     {
         if (dust.isPlaying)
             dust.Stop();
