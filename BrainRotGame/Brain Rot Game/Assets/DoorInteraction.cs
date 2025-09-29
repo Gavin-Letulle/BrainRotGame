@@ -10,10 +10,13 @@ public class DoorInteraction : MonoBehaviour
     public AudioClip openSound;
     public AudioClip lockedSound;
     public string requiredKeyID = "door1";
+    public string requiredKeyID2 = "door2";
+    public string requiredKeyID3 = "door3";
 
     private bool isOpen = false;
     private SpriteRenderer spriteRenderer;
     private Collider2D doorCollider;
+    private bool hasBeenOpened = false;
 
     void Start()
     {
@@ -33,7 +36,7 @@ public class DoorInteraction : MonoBehaviour
         {
             PlayerInventory inventory = player.GetComponent<PlayerInventory>();
             
-            if (inventory != null && inventory.HasKey(requiredKeyID))
+            if (inventory != null && inventory.HasKey(requiredKeyID) && inventory.HasKey(requiredKeyID2) && inventory.HasKey(requiredKeyID3))
             {
                 OpenDoor();
             }
@@ -54,15 +57,16 @@ public class DoorInteraction : MonoBehaviour
     {
         isOpen = true;
         doorAnimator.SetBool("IsOpen", true);
-        
+
         // Disable collider so player can pass through
         if (doorCollider != null)
         {
             doorCollider.enabled = false;
         }
-        
-        
+
+
         Debug.Log("Door opened successfully!");
+        hasBeenOpened = true;
     }
 
     void Update()
