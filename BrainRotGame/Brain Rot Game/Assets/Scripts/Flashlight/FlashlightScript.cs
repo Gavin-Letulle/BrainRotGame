@@ -18,14 +18,33 @@ public class FlashlightScript : MonoBehaviour
 
     public Light2D flashlightLight;
 
+    public AudioClip flashlightOnClip;
+    public AudioClip flashlightOffClip;
+    private AudioSource audioSource;
+    private bool lastFlashlightState;
+
     void Start()
     {
         flashlightRenderer = GetComponent<SpriteRenderer>();
         playerRenderer = player.GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
+        lastFlashlightState = player.flashlightOn;
     }
 
     void Update()
     {
+        if (player.flashlightOn != lastFlashlightState){
+            if (player.flashlightOn){
+                audioSource.Stop();
+                audioSource.PlayOneShot(flashlightOnClip);
+            }
+            else{
+                audioSource.Stop();
+                audioSource.PlayOneShot(flashlightOffClip);
+            }
+            lastFlashlightState = player.flashlightOn;
+        }
+
         if (player.flashlightOn)
         {
             flashlightRenderer.sprite = flashlightOnSprite;
