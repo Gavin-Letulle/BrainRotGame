@@ -2,31 +2,129 @@ using UnityEngine;
 
 public class SoundMonsterMovement : MonoBehaviour
 {
-    public float speed = 2f;
+    public Transform player;
+    public float speed = 5f;
+
+    [Header("Wandering")]
+    public float wanderRadius = 3f;        // how far to pick wander targets
+    public float wanderChangeTime = 2f;    // seconds before picking a new target
+    public LayerMask obstacleMask;         // assign your walls layer here
+    public float rayDistance = 0.5f;       // how far ahead to raycast
+    
     private Rigidbody2D rb;
-    private Vector2 direction = Vector2.down;
     private Animator animator;
+    private bool isIlluminated;
+
+    // internal wander state
+    private Vector2 wanderTarget;
+    private float wanderTimer;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("FlashlightBeam"))
+        {
+            isIlluminated = false;
+            StopHunting();
+        }
+    }
+
+    void StopHunting()
+    {
+        // TODO: hunt sound and starting animcation
+    }
+
+    void ResumeHunting()
+    {
+        // TODO: hunt sound and starting animcation
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("FlashlightBeam"))
+        {
+            isIlluminated = false;
+            ResumeHunting();
+        }
+    }
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-    }
-
-    void FixedUpdate()
-    {
-        rb.MovePosition(rb.position + direction * speed * Time.fixedDeltaTime);
-
-        animator.SetFloat("MoveX", direction.x);
-        animator.SetFloat("MoveY", direction.y);
-        animator.SetBool("IsMoving", direction != Vector2.zero);
+        wanderTimer = 0f; //**
+        PickNewWanderTarget();
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.UpArrow)) direction = Vector2.up;
-        if (Input.GetKeyDown(KeyCode.DownArrow)) direction = Vector2.down;
-        if (Input.GetKeyDown(KeyCode.LeftArrow)) direction = Vector2.left;
-        if (Input.GetKeyDown(KeyCode.RightArrow)) direction = Vector2.right;
+        if(isIlluminated){
+            return;
+        }
+
+        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+
+        if (player != null && distanceToPlayer < 10f)
+        {
+            Vector2 dirToPlayer = (player.position - transform.position).normalized;
+            RaycastHit2D hitFront = Physics2D.Raycast(transform.position, dirToPlayer, rayDistance, obstacleMask);
+
+        if (hitFront.collider != null)
+        {
+            // try offset directions to steer around the obstacle
+            Vector2 leftDir = Quaternion.Euler(0, 0, 30) * dirToPlayer;
+            Vector2 rightDir = Quaternion.Euler(0, 0, -30) * dirToPlayer;
+
+            bool leftClear = !Physics2D.Raycast(transform.position, leftDir, rayDistance, obstacleMask);
+            bool rightClear = !Physics2D.Raycast(transform.position, rightDir, rayDistance, obstacleMask);
+
+            if (leftClear) dirToPlayer = leftDir;
+            else if (rightClear) dirToPlayer = rightDir;
+            else
+            {
+                Wander();
+            }
+        }
+
+        // move a small step in whichever direction is currently chosen
+        transform.position = Vector2.MoveTowards(
+            transform.position,
+            (Vector2)transform.position + dirToPlayer,
+            speed * Time.deltaTime);
+    }
+    else
+    {
+        Wander();
+    }
+    }
+    
+    void Wander()
+    {
+        // countdown to next target
+        wanderTimer -= Time.deltaTime;
+        if (wanderTimer <= 0f)
+        {
+            PickNewWanderTarget();
+            wanderTimer = wanderChangeTime;
+        }
+
+        Vector2 dir = (wanderTarget - (Vector2)transform.position).normalized;
+
+        // obstacle check in front
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, rayDistance, obstacleMask);
+        if (hit.collider != null)
+        {
+            // hit wall – pick new wander target immediately
+            PickNewWanderTarget();
+            dir = (wanderTarget - (Vector2)transform.position).normalized;
+        }
+
+        // move toward current wander target
+        transform.position = Vector2.MoveTowards(transform.position, wanderTarget, speed * Time.deltaTime);
+    }
+
+    void PickNewWanderTarget()
+    {
+        // choose a random point around current position
+        wanderTarget = (Vector2)transform.position + Random.insideUnitCircle * wanderRadius;
     }
 }

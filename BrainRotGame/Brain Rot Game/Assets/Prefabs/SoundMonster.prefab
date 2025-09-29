@@ -211,4 +211,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3235f9003e1f496783007a96decce29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
+  player: {fileID: 0}
+  speed: 5
+  wanderRadius: 3
+  wanderChangeTime: 2
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  rayDistance: 0.5
