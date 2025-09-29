@@ -10,7 +10,7 @@ public class SoundMonsterMovement : MonoBehaviour
     public float wanderChangeTime = 2f;    // seconds before picking a new target
     public LayerMask obstacleMask;         // assign your walls layer here
     public float rayDistance = 0.5f;       // how far ahead to raycast
-    
+
     private Rigidbody2D rb;
     private Animator animator;
     private bool isIlluminated;
@@ -23,27 +23,19 @@ public class SoundMonsterMovement : MonoBehaviour
     {
         if (other.CompareTag("FlashlightBeam"))
         {
-            isIlluminated = false;
-            StopHunting();
+            // now illuminated – chase
+            isIlluminated = true;
+            // TODO: add chase sound / animation if desired
         }
-    }
-
-    void StopHunting()
-    {
-        // TODO: hunt sound and starting animcation
-    }
-
-    void ResumeHunting()
-    {
-        // TODO: hunt sound and starting animcation
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("FlashlightBeam"))
         {
+            // no longer illuminated – resume wandering
             isIlluminated = false;
-            ResumeHunting();
+            // TODO: add wander sound / animation if desired
         }
     }
 
@@ -51,52 +43,51 @@ public class SoundMonsterMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        wanderTimer = 0f; //**
+        wanderTimer = 0f;
         PickNewWanderTarget();
     }
 
     void Update()
     {
-        if(isIlluminated){
-            return;
-        }
+        if (player == null) return;
 
-        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
-
-        if (player != null && distanceToPlayer < 10f)
+        if (isIlluminated)
         {
+            // CHASE behaviour when in flashlight
             Vector2 dirToPlayer = (player.position - transform.position).normalized;
             RaycastHit2D hitFront = Physics2D.Raycast(transform.position, dirToPlayer, rayDistance, obstacleMask);
 
-        if (hitFront.collider != null)
-        {
-            // try offset directions to steer around the obstacle
-            Vector2 leftDir = Quaternion.Euler(0, 0, 30) * dirToPlayer;
-            Vector2 rightDir = Quaternion.Euler(0, 0, -30) * dirToPlayer;
-
-            bool leftClear = !Physics2D.Raycast(transform.position, leftDir, rayDistance, obstacleMask);
-            bool rightClear = !Physics2D.Raycast(transform.position, rightDir, rayDistance, obstacleMask);
-
-            if (leftClear) dirToPlayer = leftDir;
-            else if (rightClear) dirToPlayer = rightDir;
-            else
+            if (hitFront.collider != null)
             {
-                Wander();
-            }
-        }
+                // try offset directions to steer around the obstacle
+                Vector2 leftDir = Quaternion.Euler(0, 0, 30) * dirToPlayer;
+                Vector2 rightDir = Quaternion.Euler(0, 0, -30) * dirToPlayer;
 
-        // move a small step in whichever direction is currently chosen
-        transform.position = Vector2.MoveTowards(
-            transform.position,
-            (Vector2)transform.position + dirToPlayer,
-            speed * Time.deltaTime);
+                bool leftClear = !Physics2D.Raycast(transform.position, leftDir, rayDistance, obstacleMask);
+                bool rightClear = !Physics2D.Raycast(transform.position, rightDir, rayDistance, obstacleMask);
+
+                if (leftClear) dirToPlayer = leftDir;
+                else if (rightClear) dirToPlayer = rightDir;
+                else
+                {
+                    Wander();
+                    return;
+                }
+            }
+
+            // move a small step in whichever direction is currently chosen
+            transform.position = Vector2.MoveTowards(
+                transform.position,
+                (Vector2)transform.position + dirToPlayer,
+                speed * Time.deltaTime);
+        }
+        else
+        {
+            // WANDER behaviour when not illuminated
+            Wander();
+        }
     }
-    else
-    {
-        Wander();
-    }
-    }
-    
+
     void Wander()
     {
         // countdown to next target

@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4444379366299934718}
   m_Layer: 0
   m_Name: SoundMonster
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -211,11 +211,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3235f9003e1f496783007a96decce29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
-  speed: 5
-  wanderRadius: 3
+  player: {fileID: 8197158548732564449, guid: 527c7e1ea08ad4f5e9366f17e713be78, type: 3}
+  speed: 4
+  wanderRadius: 2
   wanderChangeTime: 2
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
-  rayDistance: 0.5
+  rayDistance: 3

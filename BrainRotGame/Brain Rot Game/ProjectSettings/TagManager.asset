@@ -5,7 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - FlashlightBeam
-  - Obstacles
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -14,7 +14,7 @@ TagManager:
   - Water
   - UI
   - Background
-  - Obstacles
+  - 
   - Player
   - 
   - 
