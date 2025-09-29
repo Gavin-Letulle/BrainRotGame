@@ -111,4 +111,9 @@ public class PlayerController : MonoBehaviour
         if (dust.isPlaying)
             dust.Stop();
     }
+
+    public Vector2 GetMovementVector()
+    {
+        return movement;
+    }
 }
