@@ -4,18 +4,15 @@ public class EyeMonsterMovement : MonoBehaviour
 {
     public Transform player;
     public float speed = 2f;
+    public float chaseDistance = 10f;
 
     [Header("Wandering")]
-    public float wanderRadius = 3f;        // how far to pick wander targets
-    public float wanderChangeTime = 2f;    // seconds before picking a new target
-    public LayerMask obstacleMask;         // assign your walls layer here
-    public float rayDistance = 0.5f;       // how far ahead to raycast
-    
-    private Rigidbody2D rb;
-    private Animator animator;
-    private bool isIlluminated;
+    public float wanderRadius = 3f;
+    public float wanderChangeTime = 2f;
+    public LayerMask obstacleMask;   // set this to "Obstacles"
+    public float rayDistance = 0.5f;
 
-    // internal wander state
+    private bool isIlluminated;
     private Vector2 wanderTarget;
     private float wanderTimer;
 
@@ -24,18 +21,7 @@ public class EyeMonsterMovement : MonoBehaviour
         if (other.CompareTag("FlashlightBeam"))
         {
             isIlluminated = true;
-            StopHunting();
         }
-    }
-
-    void StopHunting()
-    {
-        // TODO: hunt sound and starting animcation
-    }
-
-    void ResumeHunting()
-    {
-        // TODO: hunt sound and starting animcation
     }
 
     void OnTriggerExit2D(Collider2D other)
@@ -43,63 +29,67 @@ public class EyeMonsterMovement : MonoBehaviour
         if (other.CompareTag("FlashlightBeam"))
         {
             isIlluminated = false;
-            ResumeHunting();
         }
     }
 
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
-        wanderTimer = 0f; //**
+        wanderTimer = 0f;
         PickNewWanderTarget();
+
+        // Force auto-assign Player
+        if (player == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null) player = p.transform;
+        }
     }
 
     void Update()
     {
-        if(isIlluminated){
+        if (player == null) return;
+
+        if (isIlluminated)
+        {
+            // Freeze when illuminated
             return;
         }
 
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
-        if (player != null && distanceToPlayer < 10f)
+        if (distanceToPlayer < chaseDistance)
         {
-            Vector2 dirToPlayer = (player.position - transform.position).normalized;
-            RaycastHit2D hitFront = Physics2D.Raycast(transform.position, dirToPlayer, rayDistance, obstacleMask);
+            HuntPlayer();
+        }
+        else
+        {
+            Wander();
+        }
+    }
 
+    void HuntPlayer()
+    {
+        Vector2 target = player.position;
+        Vector2 dirToPlayer = (target - (Vector2)transform.position).normalized;
+
+        RaycastHit2D hitFront = Physics2D.Raycast(transform.position, dirToPlayer, rayDistance, obstacleMask);
         if (hitFront.collider != null)
         {
-            // try offset directions to steer around the obstacle
             Vector2 leftDir = Quaternion.Euler(0, 0, 30) * dirToPlayer;
             Vector2 rightDir = Quaternion.Euler(0, 0, -30) * dirToPlayer;
 
             bool leftClear = !Physics2D.Raycast(transform.position, leftDir, rayDistance, obstacleMask);
             bool rightClear = !Physics2D.Raycast(transform.position, rightDir, rayDistance, obstacleMask);
 
-            if (leftClear) dirToPlayer = leftDir;
-            else if (rightClear) dirToPlayer = rightDir;
-            else
-            {
-                Wander();
-            }
+            if (leftClear) target = (Vector2)transform.position + leftDir;
+            else if (rightClear) target = (Vector2)transform.position + rightDir;
         }
 
-        // move a small step in whichever direction is currently chosen
-        transform.position = Vector2.MoveTowards(
-            transform.position,
-            (Vector2)transform.position + dirToPlayer,
-            speed * Time.deltaTime);
+        transform.position = Vector2.MoveTowards(transform.position, target, speed * Time.deltaTime);
     }
-    else
-    {
-        Wander();
-    }
-    }
-    
+
     void Wander()
     {
-        // countdown to next target
         wanderTimer -= Time.deltaTime;
         if (wanderTimer <= 0f)
         {
@@ -108,23 +98,19 @@ public class EyeMonsterMovement : MonoBehaviour
         }
 
         Vector2 dir = (wanderTarget - (Vector2)transform.position).normalized;
-
-        // obstacle check in front
         RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, rayDistance, obstacleMask);
+
         if (hit.collider != null)
         {
-            // hit wall – pick new wander target immediately
             PickNewWanderTarget();
             dir = (wanderTarget - (Vector2)transform.position).normalized;
         }
 
-        // move toward current wander target
         transform.position = Vector2.MoveTowards(transform.position, wanderTarget, speed * Time.deltaTime);
     }
 
     void PickNewWanderTarget()
     {
-        // choose a random point around current position
         wanderTarget = (Vector2)transform.position + Random.insideUnitCircle * wanderRadius;
     }
 }

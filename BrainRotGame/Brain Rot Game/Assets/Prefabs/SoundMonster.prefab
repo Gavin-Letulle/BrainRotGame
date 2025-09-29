@@ -217,5 +217,5 @@ MonoBehaviour:
   wanderChangeTime: 2
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   rayDistance: 3
