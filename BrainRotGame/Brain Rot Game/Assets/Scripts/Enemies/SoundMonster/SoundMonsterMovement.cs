@@ -78,7 +78,7 @@ public class SoundMonsterMovement : MonoBehaviour
             // move a small step in whichever direction is currently chosen
             transform.position = Vector2.MoveTowards(
                 transform.position,
-                (Vector2)transform.position + dirToPlayer,
+                player.position,
                 speed * Time.deltaTime);
         }
         else
@@ -86,6 +86,7 @@ public class SoundMonsterMovement : MonoBehaviour
             // WANDER behaviour when not illuminated
             Wander();
         }
+        Debug.DrawLine(transform.position, player.position, Color.red);
     }
 
     void Wander()
