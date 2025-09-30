@@ -7,10 +7,14 @@ public class EyeMonsterMovement : MonoBehaviour
     public float chaseDistance = 10f;
 
     [Header("Wandering")]
-    public float wanderRadius = 3f;
+    public float wanderRadius = 4f;
     public float wanderChangeTime = 2f;
-    public LayerMask obstacleMask;   // set this to "Obstacles"
-    public float rayDistance = 0.5f;
+    public LayerMask obstacleMask; //walls and props
+    public float rayDistance = 5f;
+
+    [Header("Look Around")]
+    public float lookAroundTime = 1.5f; // seconds to pause after losing player/light
+    private float lookTimer = 0f;
 
     private bool isIlluminated;
     private Vector2 wanderTarget;
@@ -29,6 +33,8 @@ public class EyeMonsterMovement : MonoBehaviour
         if (other.CompareTag("FlashlightBeam"))
         {
             isIlluminated = false;
+            lookTimer = lookAroundTime; // pause to "look" around
+            PickNewWanderTarget();
         }
     }
 
@@ -37,7 +43,7 @@ public class EyeMonsterMovement : MonoBehaviour
         wanderTimer = 0f;
         PickNewWanderTarget();
 
-        // Force auto-assign Player
+        // Force auto-assign Player for assurance
         if (player == null)
         {
             GameObject p = GameObject.FindGameObjectWithTag("Player");
@@ -51,7 +57,7 @@ public class EyeMonsterMovement : MonoBehaviour
 
         if (isIlluminated)
         {
-            // Freeze when illuminated
+            // Freezes when illuminated
             return;
         }
 
@@ -63,6 +69,11 @@ public class EyeMonsterMovement : MonoBehaviour
         }
         else
         {
+            if (lookTimer > 0f) 
+            {
+                lookTimer -= Time.deltaTime;
+                return;
+            }
             Wander();
         }
     }
@@ -81,7 +92,7 @@ public class EyeMonsterMovement : MonoBehaviour
             bool leftClear = !Physics2D.Raycast(transform.position, leftDir, rayDistance, obstacleMask);
             bool rightClear = !Physics2D.Raycast(transform.position, rightDir, rayDistance, obstacleMask);
 
-            if (leftClear) target = (Vector2)transform.position + leftDir;
+            if (leftClear) target = (Vector2)transform.position + leftDir;  // built a trivial bias to the left for obstacle avoidance
             else if (rightClear) target = (Vector2)transform.position + rightDir;
         }
 
@@ -111,6 +122,8 @@ public class EyeMonsterMovement : MonoBehaviour
 
     void PickNewWanderTarget()
     {
-        wanderTarget = (Vector2)transform.position + Random.insideUnitCircle * wanderRadius;
+        float distance = Random.Range(1f, wanderRadius);
+        Vector2 direction = Random.insideUnitCircle.normalized;
+        wanderTarget = (Vector2)transform.position + direction * distance;
     }
 }

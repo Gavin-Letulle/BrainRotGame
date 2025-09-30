@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3235f9003e1f496783007a96decce29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 8197158548732564449, guid: 527c7e1ea08ad4f5e9366f17e713be78, type: 3}
+  player: {fileID: 0}
   speed: 4
   wanderRadius: 2
   wanderChangeTime: 2

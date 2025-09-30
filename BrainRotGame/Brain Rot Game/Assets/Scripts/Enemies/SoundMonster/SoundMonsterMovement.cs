@@ -6,10 +6,14 @@ public class SoundMonsterMovement : MonoBehaviour
     public float speed = 5f;
 
     [Header("Wandering")]
-    public float wanderRadius = 3f;
+    public float wanderRadius = 4f;
     public float wanderChangeTime = 2f;
-    public LayerMask obstacleMask;   // set this to "Obstacles"
-    public float rayDistance = 0.5f;
+    public LayerMask obstacleMask;  // walls and props
+    public float rayDistance = 5f;
+
+    [Header("Look Around")]
+    public float lookAroundTime = 1.5f; // seconds to pause after losing player/light
+    private float lookTimer = 0f;
 
     private bool isIlluminated;
     private Vector2 wanderTarget;
@@ -28,6 +32,8 @@ public class SoundMonsterMovement : MonoBehaviour
         if (other.CompareTag("FlashlightBeam"))
         {
             isIlluminated = false;
+            lookTimer = lookAroundTime; // pause to "look" around
+            PickNewWanderTarget();
         }
     }
 
@@ -54,6 +60,11 @@ public class SoundMonsterMovement : MonoBehaviour
         }
         else
         {
+            if (lookTimer > 0f)
+            {
+                lookTimer -= Time.deltaTime;
+                return; // stand still during "look around"
+            }
             Wander();
         }
     }
@@ -104,6 +115,8 @@ public class SoundMonsterMovement : MonoBehaviour
 
     void PickNewWanderTarget()
     {
-        wanderTarget = (Vector2)transform.position + Random.insideUnitCircle * wanderRadius;
+        float distance = Random.Range(1f, wanderRadius);
+        Vector2 direction = Random.insideUnitCircle.normalized;
+        wanderTarget = (Vector2)transform.position + direction * distance;
     }
 }
