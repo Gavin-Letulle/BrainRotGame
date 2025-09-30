@@ -6,6 +6,7 @@ TagManager:
   tags:
   - FlashlightBeam
   - Enemy
+  - PlayerLight
   layers:
   - Default
   - TransparentFX

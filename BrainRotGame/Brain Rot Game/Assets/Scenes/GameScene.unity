@@ -454,7 +454,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 2425
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2915,6 +2915,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundMonster
       objectReference: {fileID: 0}
+    - target: {fileID: 4444379366299934718, guid: 45af3edbce0ad459ea9049b52a340ad6, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4663954351284022901, guid: 45af3edbce0ad459ea9049b52a340ad6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.6
@@ -2954,6 +2958,14 @@ PrefabInstance:
     - target: {fileID: 4663954351284022901, guid: 45af3edbce0ad459ea9049b52a340ad6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5349878921300553757, guid: 45af3edbce0ad459ea9049b52a340ad6, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1402480060}
+    - target: {fileID: 5349878921300553757, guid: 45af3edbce0ad459ea9049b52a340ad6, type: 3}
+      propertyPath: detectionRange
+      value: 2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3000,7 +3012,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -37.2, y: -37.8}
+  m_AnchoredPosition: {x: -37.19995, y: -37.799988}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &628191631
@@ -10440,6 +10452,10 @@ PrefabInstance:
       propertyPath: dust
       value: 
       objectReference: {fileID: 1653630921}
+    - target: {fileID: 3204517938649795396, guid: 527c7e1ea08ad4f5e9366f17e713be78, type: 3}
+      propertyPath: speed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3413701775297401571, guid: 527c7e1ea08ad4f5e9366f17e713be78, type: 3}
       propertyPath: m_Name
       value: Player
@@ -10452,6 +10468,10 @@ PrefabInstance:
       propertyPath: flashlightOffClip
       value: 
       objectReference: {fileID: 8300000, guid: b4f9aa9d8788d4e7299bf7d6a7f8ed62, type: 3}
+    - target: {fileID: 7075717456440856519, guid: 527c7e1ea08ad4f5e9366f17e713be78, type: 3}
+      propertyPath: m_TagString
+      value: PlayerLight
+      objectReference: {fileID: 0}
     - target: {fileID: 8197158548732564449, guid: 527c7e1ea08ad4f5e9366f17e713be78, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.4
@@ -17415,6 +17435,14 @@ PrefabInstance:
     - target: {fileID: 2364999562204044441, guid: ebfee086de4ef48deacf445e4cf05644, type: 3}
       propertyPath: m_Name
       value: EyeMonster
+      objectReference: {fileID: 0}
+    - target: {fileID: 7284781072411471080, guid: ebfee086de4ef48deacf445e4cf05644, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1402480060}
+    - target: {fileID: 7284781072411471080, guid: ebfee086de4ef48deacf445e4cf05644, type: 3}
+      propertyPath: detectionRange
+      value: 2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
