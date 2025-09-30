@@ -16,22 +16,50 @@ public class FlashlightScript : MonoBehaviour
     public Vector3 leftOffset = new Vector3(-0.21f, -0.41f, 0);
     public Vector3 rightOffset = new Vector3(0.7f, -0.39f, 0);
 
-    public Light2D flashlightLight; // optional
+    public Light2D flashlightLight;
+
+    public AudioClip flashlightOnClip;
+    public AudioClip flashlightOffClip;
+    private AudioSource audioSource;
+    private bool lastFlashlightState;
 
     void Start()
     {
         flashlightRenderer = GetComponent<SpriteRenderer>();
         playerRenderer = player.GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
+        lastFlashlightState = player.flashlightOn;
     }
 
     void Update()
     {
-        flashlightRenderer.sprite = player.flashlightOn ? flashlightOnSprite : flashlightOffSprite;
+        if (player.flashlightOn != lastFlashlightState){
+            if (player.flashlightOn){
+                audioSource.Stop();
+                audioSource.PlayOneShot(flashlightOnClip);
+            }
+            else{
+                audioSource.Stop();
+                audioSource.PlayOneShot(flashlightOffClip);
+            }
+            lastFlashlightState = player.flashlightOn;
+        }
 
-        if (flashlightLight != null)
+        if (player.flashlightOn)
+        {
+            flashlightRenderer.sprite = flashlightOnSprite;
+        }
+        else
+        {
+            flashlightRenderer.sprite = flashlightOffSprite;
+        }
+
+        if (flashlightLight != null){
             flashlightLight.enabled = player.flashlightOn;
+        }
 
         string facing = player.GetFacingDirection();
+        //test
 
         if (facing == "Up")
         {
