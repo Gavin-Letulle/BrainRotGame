@@ -2,7 +2,10 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using System.Numerics;
-
+/**
+Followed a tutorial for this code. 
+https://www.youtube.com/watch?v=9A9yj8KnM8c&t=309s
+**/
 
 public class CameraShake : MonoBehaviour
 {

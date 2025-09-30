@@ -5102,6 +5102,7 @@ MonoBehaviour:
   jumpScareScenes:
   - JohnPork
   - BringTheBoom
+  - SixSeven
   enemyTag: Enemy
 --- !u!114 &1808629092114939167
 MonoBehaviour:

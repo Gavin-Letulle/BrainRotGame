@@ -1,6 +1,9 @@
 using UnityEngine;
 
-
+/**
+Followed a tutorial for this code
+https://www.youtube.com/watch?v=FXqwunFQuao
+**/
 public class CameraFollow : MonoBehaviour
 {
    public float FollowSpeed = 2f;
