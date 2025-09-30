@@ -219,7 +219,7 @@ MonoBehaviour:
   wanderChangeTime: 2
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   rayDistance: 3
   lookAroundTime: 1.5
 --- !u!114 &7284781072411471080
@@ -234,3 +234,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d630e04071fd4f3697487e022a73a84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  detectionRange: 2.5
