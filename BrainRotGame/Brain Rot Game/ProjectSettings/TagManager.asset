@@ -6,7 +6,6 @@ TagManager:
   tags:
   - FlashlightBeam
   - Enemy
-  - PlayerLight
   layers:
   - Default
   - TransparentFX
@@ -15,9 +14,9 @@ TagManager:
   - Water
   - UI
   - Background
-  - 
+  - Obstacles
   - Player
-  - 
+  - Flashlight Beam
   - 
   - 
   - 
