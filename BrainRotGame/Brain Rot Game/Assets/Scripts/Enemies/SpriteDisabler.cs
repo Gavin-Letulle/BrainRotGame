@@ -4,7 +4,7 @@ public class SpriteDisabler : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;
     public Transform player;
-    public float detectionRange = 2f;
+    public float detectionRange = 3f;
     private bool inFlashlight;
 
     void Start()

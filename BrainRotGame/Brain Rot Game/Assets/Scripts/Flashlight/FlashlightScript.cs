@@ -59,7 +59,6 @@ public class FlashlightScript : MonoBehaviour
         }
 
         string facing = player.GetFacingDirection();
-        //test
 
         if (facing == "Up")
         {

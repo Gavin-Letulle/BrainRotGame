@@ -235,4 +235,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  detectionRange: 2.5
+  detectionRange: 3.5
+  detectionSound: {fileID: 8300000, guid: 14c9950ca55144154aa523ebeb930125, type: 3}

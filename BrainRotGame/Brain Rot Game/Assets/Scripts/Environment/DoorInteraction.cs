@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro; 
+using System.Collections;
 
 public class DoorInteraction : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class DoorInteraction : MonoBehaviour
     public Animator doorAnimator;
     [Header("Audio")]
     public AudioClip openSound;
-    public AudioClip lockedSound;
+    private AudioSource audioSource;
     public string requiredKeyID = "door1";
     public string requiredKeyID2 = "door2";
     public string requiredKeyID3 = "door3";
@@ -16,7 +17,6 @@ public class DoorInteraction : MonoBehaviour
     private bool isOpen = false;
     private SpriteRenderer spriteRenderer;
     private Collider2D doorCollider;
-    private bool hasBeenOpened = false;
 
     void Start()
     {
@@ -25,6 +25,7 @@ public class DoorInteraction : MonoBehaviour
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         doorCollider = GetComponent<Collider2D>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void TryOpenDoor()
@@ -57,16 +58,10 @@ public class DoorInteraction : MonoBehaviour
     {
         isOpen = true;
         doorAnimator.SetBool("IsOpen", true);
+        audioSource.PlayOneShot(openSound);
 
-        // Disable collider so player can pass through
-        if (doorCollider != null)
-        {
-            doorCollider.enabled = false;
-        }
+        StartCoroutine(ColliderDelay(1f));
 
-
-        Debug.Log("Door opened successfully!");
-        hasBeenOpened = true;
     }
 
     void Update()
@@ -93,6 +88,15 @@ public class DoorInteraction : MonoBehaviour
         {
             isPlayerNearby = false;
             interactUI.SetActive(false);
+        }
+    }
+
+    private IEnumerator ColliderDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (doorCollider != null)
+        {
+            doorCollider.enabled = false;
         }
     }
 }

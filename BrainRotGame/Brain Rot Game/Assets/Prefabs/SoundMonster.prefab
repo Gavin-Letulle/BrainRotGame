@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 74465893618608437}
   - component: {fileID: 6474606963182061113}
   - component: {fileID: 6990588129528286857}
-  - component: {fileID: 4444379366299934718}
   - component: {fileID: 5349878921300553757}
+  - component: {fileID: -1601826866557762559}
   m_Layer: 0
   m_Name: SoundMonster
   m_TagString: Enemy
@@ -200,27 +200,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f213cbef24b0465fbd4a4ea856351f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4444379366299934718
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3018729028732557709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3235f9003e1f496783007a96decce29, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 0}
-  speed: 4
-  wanderRadius: 2
-  wanderChangeTime: 2
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 128
-  rayDistance: 3
-  lookAroundTime: 1.5
 --- !u!114 &5349878921300553757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,4 +213,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  detectionRange: 2.5
+  detectionRange: 3.5
+  detectionSound: {fileID: 8300000, guid: 14c9950ca55144154aa523ebeb930125, type: 3}
+--- !u!114 &-1601826866557762559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3018729028732557709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3235f9003e1f496783007a96decce29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  speed: 5
+  wanderRadius: 4
+  wanderChangeTime: 2
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  rayDistance: 5
+  lookAroundTime: 1.5

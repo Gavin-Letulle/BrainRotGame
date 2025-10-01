@@ -7,6 +7,11 @@ public class KeyPickup : MonoBehaviour
     public string keyID;
     public AudioClip pickupSound;
     public GameObject interactUI;
+    private AudioSource audioSource;
+
+    private void Start(){
+        audioSource = GetComponent<AudioSource>();
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -21,7 +26,7 @@ public class KeyPickup : MonoBehaviour
 
                 if (pickupSound != null)
                 {
-                    AudioSource.PlayClipAtPoint(pickupSound, transform.position);
+                    audioSource.PlayOneShot(pickupSound);
                 }
 
                 GetComponent<SpriteRenderer>().enabled = false;
@@ -41,6 +46,6 @@ public class KeyPickup : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         interactUI.SetActive(false);
-        Destroy(gameObject, pickupSound != null ? pickupSound.length : 0.1f);
+        Destroy(gameObject);
     }
 }
